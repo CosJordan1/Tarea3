@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="autor" />
+    <title>Enunciado 1</title>
+</head>
+<body>
+    <h2 id="mensaje"></h2>
+    <script>
+        //al abrir la ventana se iniciara la ejecucion para mostrar el mensaje cada segundo
+        setInterval(()=>{
+            //fecha de hoy
+            let fecha = new Date();
+
+            //fecha de fin de anio
+            let fechaFin = new Date(fecha.getFullYear(),11,31)
+
+            //obenemos la diferencia entre ambas fechas
+            let diferencia = Math.round(((fechaFin - fecha) / (1000 * 60 * 60 * 24))) //conversion de segundos, minutos horas y dias
+            document.
+                getElementById("mensaje").
+                    innerText = 
+                    `Hoy es ${fecha.getDate()}/${fecha.getMonth()+1}/${fecha.getFullYear()} y faltan ${diferencia} dias para fin de año`;
+        },1000)
+    </script>
+</body>
+</html>

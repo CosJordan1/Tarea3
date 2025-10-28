@@ -1,0 +1,14 @@
+{
+    // Use IntelliSense para saber los atributos posibles.
+    // Mantenga el puntero para ver las descripciones de los existentes atributos.
+    // Para más información, visite: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "msedge",
+            "request": "launch",
+            "name": "Open Tarea1.html",
+            "file": "c:\\Users\\Jorge Raul\\OneDrive - Consejería de Educación, Formación Profesional y Empleo\\Estudios\\Grado Superior\\2024-2026 DAW\\Desarrollo web en entorno cliente\\UT3 - Modelo de objetos predefinidos en JavaScript\\Tarea1\\Ejercicio1\\Tarea1.html"
+        }
+    ]
+}

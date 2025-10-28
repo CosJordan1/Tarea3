@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="autor" />
+    <title>Enunciado 3</title>
+</head>
+<body>
+    <button id="btnContador" onclick="contador()" style="font-size: 50px">Pulsar</button><br><br>
+    <button id="btnContador" onclick="reset()" style="font-size: 50px">Reestablecer</button><br><br>
+    <input id="contador" readonly type="text" style="font-size: 50px"></label>
+
+    <script>  
+        function contador(){
+            //obtenemos el contador uardado, si no existe le insertamos 0 por defecto
+            let contador = localStorage.getItem('contador') == null ? 0 : localStorage.getItem('contador');
+
+            if(contador >= Number.MAX_SAFE_INTEGER){
+                alert('Ya no se puede incrementar el contador');
+                return;
+            }
+            contador++
+            document.getElementById("contador").value = contador
+            localStorage.setItem('contador',contador)//guardamos en localstorage
+        }
+        function reset(){
+            
+            localStorage.removeItem('contador',contador)//guardamos en localstorage
+        }
+    </script>
+</body>
+</html>

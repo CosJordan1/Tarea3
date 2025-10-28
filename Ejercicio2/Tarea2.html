@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="autor" />
+    <title>Enunciado 2</title>
+</head>
+<body>
+
+     <h2 id="mensaje"></h2>
+    <label for="cadena" style="font-size: 50px">Ingrese su cadena:</label>
+    <input type="text" id="cadena" name="cadena" style="font-size: 50px">
+    <button id="enviar" onclick="comprimir()" style="font-size: 50px">Comprimir</button><br><br>
+
+    <label for="cadena" style="font-size: 50px">Cadena Codificada:</label>
+    <input type="text" id="codificada" name="codificada" readonly style="font-size: 50px">
+    <button id="decodificar" onclick="descomprimir()" style="font-size: 50px">Descomprimir</button><br><br>
+
+    <label for="cadena" style="font-size: 50px">Cadena Decodificada:</label>
+    <input type="text" id="decodificada" name="decodificada" readonly style="font-size: 50px">
+
+    <script>    
+        function comprimir(){
+            //limpiamos el mensaje de error
+            document.getElementById("mensaje").textContent = ""
+            let cadena = document.getElementById("cadena").value; //Obtengo la cadena que se debe comprimir
+            let salida = ""; //variable con el resultado
+            let contador = 1;
+
+            //bucle para contar los caracteres repetidos
+            for (let i = 0; i < cadena.length; i++) {
+                let actual = cadena[i];
+                //si detectamos un caracter entero devolvemos error
+                if(!isNaN(parseInt(actual))){
+                    document.getElementById("mensaje").textContent = "Error, la cadena cuenta con numeros enteros"
+                    return;
+                }
+                actual = actual.replace(" ","?") //reemplazamos el espacio por ?
+                let siguiente = cadena[i + 1];
+
+                if (actual == siguiente) {
+                    contador++;
+                } else {
+                    salida += (
+                        contador > 1 
+                        ? contador 
+                        : ""
+                    ) + actual;
+                    contador = 1;
+                }
+            }
+            document.getElementById("codificada").value = salida
+        }
+
+        function descomprimir(){
+            //Obtengo la cadena que se debe descomprimir
+            let cadena = document.getElementById("codificada").value; 
+            let salida = "";
+            let numero = "";
+
+            //recorre los caracteres
+            for (let i = 0; i < cadena.length; i++) {
+                let char = cadena[i];
+                //si no es NaN, es un numero, lo almacenamos en su variable
+                if (!isNaN(char)) {
+                    numero += char;
+                } else {
+                    //si no es numero pintamos la repeticiones del caracter obtenido,
+                    //si no tiene repeticion se lo toma como 1 por defecto
+                    let repeticiones = numero ? parseInt(numero) : 1;
+
+                    //si ? se reemplaza por espacio, sino mantemos el caracter y lo repetimos por la cantidad 
+                    //con el metodo repeat 
+                    salida += (char == "?" ? " " : char).repeat(repeticiones);
+                    numero = "";
+                }
+            }
+
+            document.getElementById("decodificada").value = salida
+        }
+    </script>
+</body>
+</html>
